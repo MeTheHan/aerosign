@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+*.pem
+*.tmp
+*.p12
+*.mobileprovision
+*.ipa
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

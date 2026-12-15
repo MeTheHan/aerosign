@@ -1,0 +1,7 @@
+name = "getaerosign"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-02-14"
+
+[[services]]
+binding = "API_WORKER"
+service = "aerosign"

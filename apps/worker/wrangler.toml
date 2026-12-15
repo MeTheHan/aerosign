@@ -1,0 +1,41 @@
+name = "aerosign"
+main = "src/index.ts"
+compatibility_date = "2025-02-14"
+
+[observability]
+enabled = true
+
+[assets]
+directory = "../web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aerosign-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# Private GitHub Repo that runs zsign & holds ephemeral job release assets (0 credit card required!)
+GITHUB_OWNER = "YOUR_GITHUB_USERNAME"
+GITHUB_REPO = "aerosign-private"
+GITHUB_WORKFLOW_FILE = "sign.yml"
+
+# Public RSA-OAEP-4096 SPKI PEM (single-line with \n) generated via `npm run keygen`
+SIGNING_PUBLIC_KEY = ""
+
+# Optional Cloudflare Turnstile Site Key (leave empty to disable)
+TURNSTILE_SITE_KEY = ""
+
+# Hard limits for $0 free-tier protection
+MAX_IPA_SIZE_MB = "1536"
+MAX_JOBS_PER_IP_HOUR = "6"
+MAX_CONCURRENT_JOBS_PER_IP = "2"
+MAX_GLOBAL_CONCURRENT_JOBS = "8"
+MAX_GLOBAL_DAILY_JOBS = "80"
+MONTHLY_MINUTES_LIMIT = "1900"
+JOB_TTL_MINUTES = "45"

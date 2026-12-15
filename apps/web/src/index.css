@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --swift-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  background-color: #06070c;
+  color: #f5f6fa;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.safe-pt {
+  padding-top: max(12px, var(--safe-top));
+}
+
+.safe-pb {
+  padding-bottom: max(14px, var(--safe-bottom));
+}
+
+/* --- Animated Aura Mesh Orbs (GPU-only transform) --- */
+@keyframes aura-drift-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes aura-drift-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(1.1);
+  }
+}
+
+@keyframes aura-drift-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -6%, 0) scale(1.05);
+  }
+}
+
+@keyframes swift-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.aura-orb-1 {
+  animation: aura-drift-1 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aura-orb-2 {
+  animation: aura-drift-2 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aura-orb-3 {
+  animation: aura-drift-3 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-swift-in {
+  animation: swift-in 0.36s var(--swift-spring) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-orb-1,
+  .aura-orb-2,
+  .aura-orb-3,
+  .animate-swift-in {
+    animation: none !important;
+  }
+}
+
+/* --- SwiftUI Aura Glassmorphism Surfaces --- */
+.glass-card,
+.aura-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.035) 55%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  transition:
+    border-color 0.25s var(--swift-spring),
+    background-color 0.25s var(--swift-spring),
+    transform 0.25s var(--swift-spring),
+    box-shadow 0.25s var(--swift-spring);
+}
+
+.aura-card-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 18px 38px -14px rgba(10, 132, 255, 0.22);
+}
+
+.aura-sidebar {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 23, 36, 0.72) 0%,
+    rgba(12, 14, 22, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 48px -16px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(36px) saturate(180%);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+}
+
+.glass-bar {
+  background: rgba(13, 15, 24, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+}
+
+.aura-btn-primary {
+  background: linear-gradient(135deg, #0a84ff 0%, #3b82f6 52%, #6366f1 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 12px 28px -8px rgba(10, 132, 255, 0.55);
+  transition:
+    transform 0.2s var(--swift-spring),
+    box-shadow 0.25s var(--swift-spring),
+    filter 0.25s var(--swift-spring);
+}
+
+.aura-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 16px 34px -8px rgba(99, 102, 241, 0.65);
+}
+
+.aura-btn-primary:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.aura-btn-success {
+  background: linear-gradient(135deg, #30d158 0%, #22c55e 55%, #10b981 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 12px 28px -8px rgba(48, 209, 88, 0.45);
+  transition:
+    transform 0.2s var(--swift-spring),
+    filter 0.2s var(--swift-spring);
+}
+
+.aura-btn-success:hover {
+  filter: brightness(1.06);
+}
+
+.aura-btn-success:active {
+  transform: scale(0.975);
+}
+
+.aura-input {
+  background: rgba(5, 7, 13, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition:
+    border-color 0.2s var(--swift-spring),
+    box-shadow 0.2s var(--swift-spring),
+    background-color 0.2s var(--swift-spring);
+}
+
+.aura-input:focus {
+  outline: none;
+  border-color: rgba(10, 132, 255, 0.75);
+  background: rgba(8, 11, 20, 0.75);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 0 0 3px rgba(10, 132, 255, 0.2);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #dbeafe 45%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hide scrollbar while keeping touch scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

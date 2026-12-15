@@ -1,0 +1,60 @@
+name: AeroSign Ephemeral IPA Signer
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: 'Signing Job UUID (contains NO secrets)'
+        required: true
+        type: string
+      callback_base_url:
+        description: 'Cloudflare Worker origin URL'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout runner scripts
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'runner/requirements.txt'
+
+      - name: Install Python dependencies
+        run: pip install -q -r runner/requirements.txt
+
+      - name: Cache prebuilt zsign binary
+        id: cache-zsign
+        uses: actions/cache@v4
+        with:
+          path: /tmp/zsign-bin
+          key: zsign-linux-x86_64-v1
+
+      - name: Build zsign (only on cache miss)
+        if: steps.cache-zsign.outputs.cache-hit != 'true'
+        run: bash runner/build_zsign.sh /tmp/zsign-bin
+
+      - name: Run ephemeral zero-knowledge IPA signer
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+          CALLBACK_BASE_URL: ${{ inputs.callback_base_url }}
+          CALLBACK_WEBHOOK_SECRET: ${{ secrets.CALLBACK_WEBHOOK_SECRET }}
+          SIGNING_PRIVATE_KEY: ${{ secrets.SIGNING_PRIVATE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ZSIGN_BIN: /tmp/zsign-bin/zsign
+        run: python3 runner/sign_ipa.py
+
+      - name: Guaranteed RAM & temp wipe
+        if: always()
+        run: |
+          rm -rf "/dev/shm/aerosign_creds_${{ inputs.job_id }}" /tmp/aerosign_work_* || true

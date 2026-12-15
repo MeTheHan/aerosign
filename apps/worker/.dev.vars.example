@@ -1,0 +1,7 @@
+# Copy this file to `.dev.vars` inside `apps/worker/` for local development with real signing.
+# Without `.dev.vars`, local UI, IPA Inspector, Cert Parser, OCSP Checker, and Repo Hub still work!
+
+GITHUB_TOKEN=github_pat_replace_me
+CALLBACK_WEBHOOK_SECRET=replace_with_hex_from_npm_run_keygen
+# Optional Cloudflare Turnstile secret (leave unset to disable locally)
+# TURNSTILE_SECRET_KEY=
