@@ -9,19 +9,19 @@
 *SwiftUI Aura Glassmorphism PWA • Sign on iPhone or PC → Install Wirelessly via Safari / QR Code*
 
 <p>
-  <a href="https://getaerosign.pages.dev">
-    <img src="https://img.shields.io/badge/🚀%20Live%20App-getaerosign.pages.dev-0A84FF?style=for-the-badge" alt="Live Demo" />
+  <a href="https://getaerosign.vercel.app">
+    <img src="https://img.shields.io/badge/🚀%20Live%20App-getaerosign.vercel.app-0A84FF?style=for-the-badge" alt="Live Demo" />
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-30D158?style=for-the-badge" alt="MIT License" />
   </a>
   <img src="https://img.shields.io/badge/Cost-$0%20%2F%20No%20Credit%20Card-6366F1?style=for-the-badge" alt="Zero Cost" />
-  <img src="https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Pages%20%2B%20D1-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare" />
+  <img src="https://img.shields.io/badge/Vercel%20%2B%20Cloudflare%20D1-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare" />
   <img src="https://img.shields.io/badge/Runner-GitHub%20Actions%20%2B%20zsign-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
   <img src="https://img.shields.io/badge/UI-EN%20%7C%20TR-38BDF8?style=for-the-badge" alt="Bilingual EN TR" />
 </p>
 
-**[Live Demo](https://getaerosign.pages.dev)** • **[Why AeroSign?](#-why-aerosign)** • **[Features](#-features)** • **[Architecture](#-architecture)** • **[5-Min \$0 Self-Host](#-5-minute-zero-cost-self-hosting)** • **[Security](./SECURITY.md)** • **[Türkçe](#-türkçe-özet)**
+**[Live Demo](https://getaerosign.vercel.app)** • **[Why AeroSign?](#-why-aerosign)** • **[Features](#-features)** • **[Architecture](#-architecture)** • **[5-Min \$0 Self-Host](#-5-minute-zero-cost-self-hosting)** • **[Security](./SECURITY.md)** • **[Türkçe](#-türkçe-özet)**
 
 </div>
 
@@ -77,7 +77,7 @@ Traditional on-device iOS signers (ESign, KSign, Feather) get **revoked** whenev
 ```mermaid
 flowchart TD
     U["iPhone Safari PWA / Desktop Studio"] -->|"1. Local IPA/Cert Inspect + RSA-4096/AES-256 Encrypt"| U
-    U -->|"2. Zero-Latency Service Binding (<0.1ms)"| P["Cloudflare Pages (getaerosign.pages.dev)"]
+    U -->|"2. Zero-Latency Service Binding (<0.1ms)"| P["Vercel Edge (getaerosign.vercel.app)"]
     P -->|"In-Process API Forward"| W["Cloudflare Worker (Hono API + Cron)"]
     W <-->|"Job State, Rate Limits & 1-Time .enc"| D1[("Cloudflare D1 (SQLite)")]
     W -->|"Public Serial Only"| OCSP["Apple OCSP (ocsp.apple.com)"]
@@ -162,7 +162,7 @@ npm run dev:web
 ## 🇹🇷 Türkçe Özet
 
 **AeroSign**, kredi kartı doğrulaması gerektirmeden **\$0 maliyetle** çalışan, **SwiftUI Aura Glassmorphism** tasarımlı, çift dilli (**EN / TR**) ve **Zero-Knowledge (Sıfır-Bilgi)** güvenlikli bir iOS Web IPA İmzalayıcı PWA uygulamasıdır:
-* **Canlı Demo:** https://getaerosign.pages.dev
+* **Canlı Demo:** https://getaerosign.vercel.app
 * **Sadece 2 Ücretsiz Hesap:** Cloudflare (Workers + Pages + D1 + Cron) ve Private GitHub Repo (GitHub Actions + `zsign`).
 * **PC → iPhone Kablosuz QR Kurulumu:** PC'de sürükle-bırak ile imzala, ekrandaki QR kodu iPhone kameranla okutup kablo/AirDrop olmadan doğrudan kur!
 * **Gelişmiş Özellikler:** 1.5 GB IPA'ları `< 5 MB` RAM'le anında analiz, CgBI ikon çözücü, canlı Apple OCSP iptal kontrolü, tek tıkla UDID bulucu, AltStore/ESign/Scarlet repo desteği ve `.dylib`/`.deb` enjeksiyonu.
