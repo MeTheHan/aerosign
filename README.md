@@ -1,28 +1,52 @@
 <div align="center">
 
-<img src="./apps/web/public/icon-512.png" width="112" height="112" alt="AeroSign App Icon" />
+<a href="https://getaerosign.vercel.app">
+  <img src="./assets/header.svg" alt="AeroSign — Zero-Cost, Zero-Card, Zero-Knowledge iOS Web IPA Signer" width="100%" />
+</a>
 
-# AeroSign
-
-### Zero-Cost • Zero-Card • Zero-Knowledge iOS Web IPA Signer & OTA Installer
-
-*SwiftUI Aura Glassmorphism PWA • Sign on iPhone or PC → Install Wirelessly via Safari / QR Code*
+<br/>
 
 <p>
   <a href="https://getaerosign.vercel.app">
-    <img src="https://img.shields.io/badge/🚀%20Live%20App-getaerosign.vercel.app-0A84FF?style=for-the-badge" alt="Live Demo" />
+    <img src="https://img.shields.io/badge/🚀%20LAUNCH%20LIVE%20APP-getaerosign.vercel.app-0A84FF?style=for-the-badge" alt="Launch Live App" />
   </a>
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-30D158?style=for-the-badge" alt="MIT License" />
-  </a>
-  <img src="https://img.shields.io/badge/Cost-$0%20%2F%20No%20Credit%20Card-6366F1?style=for-the-badge" alt="Zero Cost" />
-  <img src="https://img.shields.io/badge/Vercel%20%2B%20Cloudflare%20D1-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare" />
-  <img src="https://img.shields.io/badge/Runner-GitHub%20Actions%20%2B%20zsign-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-  <img src="https://img.shields.io/badge/UI-EN%20%7C%20TR-38BDF8?style=for-the-badge" alt="Bilingual EN TR" />
 </p>
 
-**[Live Demo](https://getaerosign.vercel.app)** • **[Why AeroSign?](#-why-aerosign)** • **[Features](#-features)** • **[Architecture](#-architecture)** • **[5-Min \$0 Self-Host](#-5-minute-zero-cost-self-hosting)** • **[Security](./SECURITY.md)** • **[Türkçe](#-türkçe-özet)**
+<p>
+  <a href="https://github.com/MeTheHan/aerosign/stargazers">
+    <img src="https://img.shields.io/github/stars/MeTheHan/aerosign?style=flat-square&logo=github&color=0A84FF" alt="GitHub Stars" />
+  </a>
+  <a href="https://github.com/MeTheHan/aerosign/network/members">
+    <img src="https://img.shields.io/github/forks/MeTheHan/aerosign?style=flat-square&logo=github&color=6366F1" alt="GitHub Forks" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-30D158?style=flat-square" alt="MIT License" />
+  </a>
+  <img src="https://img.shields.io/badge/Cost-$0%20%2F%20No%20Card-30D158?style=flat-square" alt="Zero Cost" />
+  <img src="https://img.shields.io/badge/Frontend-Vercel%20%2B%20React%2019-000000?style=flat-square&logo=vercel" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Edge%20API-Cloudflare%20Workers%20%2B%20D1-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare" />
+  <img src="https://img.shields.io/badge/Signer-GitHub%20Actions%20%2B%20zsign-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/UI-EN%20%7C%20TR-38BDF8?style=flat-square" alt="Bilingual EN TR" />
+</p>
 
+**[Live Demo](https://getaerosign.vercel.app)** • **[Demo GIF](#-see-it-in-action)** • **[Why AeroSign?](#-why-aerosign)** • **[Features](#-features)** • **[Architecture](#-architecture)** • **[5-Min \$0 Self-Host](#-5-minute-zero-cost-self-hosting)** • **[FAQ](#-faq)** • **[Türkçe](#-türkçe-özet)**
+
+<br/>
+
+<a href="https://getaerosign.vercel.app">
+  <img src="./assets/hero-banner.jpg" alt="AeroSign iPhone PWA & Desktop Studio Showcase" width="100%" />
+</a>
+
+</div>
+
+---
+
+## 🎬 See It In Action
+
+> **Pick or drag & drop an `.ipa` → Client-side `RSA-OAEP-4096 + AES-256-GCM` encryption → Cloud `zsign` signing → 1-Tap Safari OTA install or Wireless PC → iPhone QR Code Handoff.**
+
+<div align="center">
+  <img src="./assets/demo.gif" alt="AeroSign Live Workflow Demo GIF" width="100%" />
 </div>
 
 ---
@@ -33,13 +57,13 @@ Traditional on-device iOS signers (ESign, KSign, Feather) get **revoked** whenev
 
 **AeroSign runs natively in iPhone Safari (and Desktop Studio) as a fullscreen SwiftUI-inspired PWA:**
 * **Never revoked itself** — it's an HTTPS PWA, always online and instantly updated.
-* **\$0/month with ZERO credit card required** — powered exclusively by free **Cloudflare (Workers + Pages + D1 + Cron)** and a free **Private GitHub Repo (Actions + Ephemeral Releases)**.
-* **True Zero-Knowledge Cryptography** — your `.p12` certificate and password are encrypted *inside your browser* (`RSA-OAEP-4096 + AES-256-GCM`) before leaving your device. Not even the Cloudflare Worker can read them.
+* **\$0/month with ZERO credit card required** — powered exclusively by free **Vercel + Cloudflare Workers/D1/Cron + Private GitHub Actions**.
+* **True Zero-Knowledge Cryptography** — your `.p12` certificate and password are encrypted *inside your browser* before leaving your device. Not even the API server can read them.
 
 | Capability | **AeroSign (Web PWA)** | On-Device Signers (ESign / KSign) | Paid Web Signers |
 | :--- | :---: | :---: | :---: |
 | **Signer itself can never be revoked** | ✅ Always available | ❌ Breaks on cert revoke | ✅ Always available |
-| **Sign on PC → Scan QR on iPhone Camera** | ✅ Built-in wireless QR | ❌ Phone only | ⚠️ Rare |
+| **Sign on PC → Scan QR on iPhone Camera** | ✅ Wireless QR Handoff | ❌ Phone only | ⚠️ Rare |
 | **Repo installs with 0 MB phone upload** | ✅ Runner pulls directly | ❌ Downloads & unpacks locally | ✅ Server pulls |
 | **Hosting & Storage Cost** | ✅ **\$0 (No Card)** | ✅ \$0 (Uses phone CPU/RAM) | ❌ \$10–\$20/yr |
 | **Zero-Knowledge Cert Encryption** | ✅ Browser RSA-4096 + AES-256 | ⚠️ Local sandbox | ❌ Plaintext upload |
@@ -50,25 +74,46 @@ Traditional on-device iOS signers (ESign, KSign, Feather) get **revoked** whenev
 
 ## 🚀 Features
 
-### 🎨 SwiftUI Aura Glassmorphism (Mobile PWA + Desktop Studio)
-* **iPhone Native Shell:** Frosted bottom Tab Bar, OLED dark aura mesh, Apple spring animations, custom `apple-touch-icon.png` for fullscreen *Add to Home Screen*, and an interactive **4-Step Beginner Tutorial Modal** for newcomers.
-* **Desktop Studio Split-View:** Responsive macOS/iPadOS frosted sidebar, **Drag & Drop** `.ipa` upload, **iPhone Companion QR**, and **Wireless PC → iPhone OTA QR Handoff** (sign on PC, point your iPhone Camera at the QR code, install wirelessly with zero cables or AirDrop!).
-* **Bilingual (`EN` / `TR`):** Defaults to English while automatically detecting Turkish browser locales, with an instant header switcher.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-### ⚡ Client-Side Smart Engines (0 ms Latency, 0 Server Load)
-* **Streaming IPA Inspector (`@zip.js` + `File.slice()`):** Reads only the ZIP Central Directory, `Info.plist` (pure TS binary + XML plist parser), `PlugIns/*.appex`, and `Watch/` from **1.5 GB IPAs in < 200 ms using < 5 MB RAM**.
-* **Apple CgBI PNG Decrusher:** Pure browser & Python decrusher converts Xcode-crushed iOS icons into crisp standard RGBA PNGs for both live preview and `manifest.plist`.
-* **Pre-Upload `.p12` + `.mobileprovision` Validator:** Checks `.p12` password and certificate fingerprint match *locally* before spending a single second of GitHub Actions (with graceful handling for modern OpenSSL 3 AES-256-CBC PKCS#12 exports).
-* **Live Apple OCSP Checker:** Queries `ocsp.apple.com` via pure WebCrypto ASN.1 DER using *only* the public certificate serial number — private keys never leave your device.
-* **Local-Only Certificate Vault (`IndexedDB`):** Store and switch between multiple certificates privately inside your browser.
-* **1-Tap UDID Finder (`.mobileconfig`):** Reads your iPhone UDID, model, and iOS version in Safari and highlights whether it's registered in your active provisioning profile.
-* **Universal Repo Hub:** Normalizes **AltStore v1/v2, ESign, Feather, and Scarlet** JSON repos with search, version picker, and 0-byte phone upload signing.
+### 🎨 SwiftUI Aura Glassmorphism
+- **iPhone Native PWA Shell:** Frosted bottom Tab Bar, OLED dark aura mesh, Apple spring curves, custom PNG `apple-touch-icon`, and an interactive **4-Step Beginner Tutorial Modal**.
+- **Desktop Studio Split-View:** macOS/iPadOS frosted sidebar, **Drag & Drop** `.ipa` uploads, **iPhone Companion QR**, and **Wireless PC → iPhone OTA QR Handoff**.
+- **Bilingual (`EN` / `TR`):** Defaults to English while auto-detecting Turkish browser locales.
 
-### 🛠 Advanced IPA Patching & Zero-Maintenance Automation
-* **Full Bundle Patching:** Edit App Name, **Bundle ID** (with recursive `PlugIns/*.appex` & `WKCompanionAppBundleIdentifier` rewriting for app duplication), Version, and `MinimumOSVersion`.
-* **Custom Icon & Tweak Injection:** Replace the app icon and inject `.dylib` or `.deb` packages safely (with ZipSlip & TarSlip protection) via `zsign -l`.
-* **1-Tap Fixes:** Remove `PlugIns/` (fixes 90% of personal cert install failures), remove `Watch/`, enable `UIFileSharingEnabled` (iOS Files app access), remove `UISupportedDevices`, and fast compression mode.
-* **7-Layer Quota & Anti-Bot Protection:** Per-IP hourly/concurrency limits, global anti-botnet concurrency & daily caps, 1,900-min/month hard circuit breaker, edge burst rate limiting, Same-Origin CSRF checks, optional Cloudflare Turnstile widget, and a **15-minute Cron Trigger** that auto-deletes expired releases, tags, and D1 rows after 45 minutes.
+</td>
+<td width="50%" valign="top">
+
+### ⚡ On-Device Smart Engines
+- **Streaming IPA Inspector (`File.slice()`):** Inspects **1.5 GB IPAs in < 200 ms using < 5 MB RAM** on iPhone Safari.
+- **Apple CgBI PNG Decrusher:** Decrushes Xcode-optimized iOS icons into crisp standard PNGs in both browser and `manifest.plist`.
+- **Pre-Upload Cert Validator:** Checks `.p12` password & `.mobileprovision` fingerprint match *locally* before spending runner minutes.
+- **Live Apple OCSP Checker:** Queries `ocsp.apple.com` via pure WebCrypto ASN.1 DER using *only* the public serial number.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🛠 Advanced IPA Patching
+- Edit **App Name**, **Bundle ID** (with recursive `PlugIns/*.appex` prefix rewriting for app duplication), **Version**, and `MinimumOSVersion`.
+- **Custom Icon** replacement & **`.dylib` / `.deb` Tweak Injection** via `zsign -l` (ZipSlip/TarSlip safe).
+- **1-Tap Fixes:** Remove `PlugIns/`, remove `Watch/`, enable `UIFileSharingEnabled`, remove `UISupportedDevices`, and fast compression mode.
+
+</td>
+<td width="50%" valign="top">
+
+### 🔒 Zero-Knowledge & Zero-Maintenance
+- **Local-Only Cert Vault (`IndexedDB`):** Certificates stay on your device, never on our database.
+- **1-Tap UDID Finder (`.mobileconfig`):** Reads device UDID/model/iOS in Safari and checks active profile compatibility.
+- **Universal Repo Hub:** Supports **AltStore v1/v2, ESign, Feather & Scarlet** JSON repos (0 MB phone upload).
+- **7-Layer Quota & Anti-Bot Shield:** Per-IP + global anti-botnet limits, 1,900-min/month circuit breaker, edge burst limiting, and **15-min Cron auto-purge** (45-min TTL).
+
+</td>
+</tr>
+</table>
 
 ---
 
@@ -77,70 +122,90 @@ Traditional on-device iOS signers (ESign, KSign, Feather) get **revoked** whenev
 ```mermaid
 flowchart TD
     U["iPhone Safari PWA / Desktop Studio"] -->|"1. Local IPA/Cert Inspect + RSA-4096/AES-256 Encrypt"| U
-    U -->|"2. Zero-Latency Service Binding (<0.1ms)"| P["Vercel Edge (getaerosign.vercel.app)"]
-    P -->|"In-Process API Forward"| W["Cloudflare Worker (Hono API + Cron)"]
+    U -->|"2. Fast Global Edge + API Proxy"| V["Vercel Edge (getaerosign.vercel.app)"]
+    V -->|"API Rewrite"| W["Cloudflare Worker (Hono API + Cron)"]
     W <-->|"Job State, Rate Limits & 1-Time .enc"| D1[("Cloudflare D1 (SQLite)")]
     W -->|"Public Serial Only"| OCSP["Apple OCSP (ocsp.apple.com)"]
-    U -->|"3. 40 MB Chunked Upload (Local IPA only)"| P
+    U -->|"3. 40 MB Chunked Upload (Local IPA only)"| V
     W -->|"4. Stream Chunks & workflow_dispatch (job_id only)"| GH["Private GitHub Repo + Actions"]
     GH -->|"5. Fetch & Burn .enc -> RAM /dev/shm -> Patch + zsign"| GH
     GH -->|"6. Upload Signed IPA + Decrushed Icon"| GH
     GH -->|"7. HMAC-SHA256 Progress Callback"| W
-    W -->|"8. HTTP 200 manifest.plist + Range Stream"| U
+    W -->|"8. HTTP 200 manifest.plist + Direct Range Stream"| U
     CRON["CF Cron (Every 15m)"] -->|"Purge Releases & Tags > 45m"| GH
 ```
 
+<details>
+<summary><b>🔐 Deep Dive: How Zero-Knowledge Encryption Works</b></summary>
+
+1. Your browser generates a fresh random **256-bit AES-GCM** key and encrypts `{ p12, mobileprovision, password, options }`.
+2. The AES key is wrapped using **RSA-OAEP-4096 (SHA-256)** with the public key embedded in the Worker config.
+3. The encrypted blob is stored in D1 with a 20-minute TTL; the Worker **does not have the private key**.
+4. GitHub Actions fetches the blob via an **HMAC-SHA256** signed request (`5-min` replay window), which **atomically deletes it from D1 on first read**.
+5. The runner decrypts credentials strictly inside **`/dev/shm` (RAM)**, runs `zsign`, zero-overwrites the RAM files (`secure_wipe_dir`), and wipes again in `if: always()`.
+
+</details>
+
+<details>
+<summary><b>📡 API Endpoints Reference</b></summary>
+
+| Method & Path | Purpose |
+| :--- | :--- |
+| `GET /api/config` | Public RSA key, limits, and monthly quota percentage |
+| `POST /api/jobs` | Enforces rate limits/circuit breakers, stores 1-time `.enc` envelope |
+| `PUT /api/jobs/:id/upload-part/:i` | Streams 40 MB IPA chunks directly to ephemeral GitHub Release |
+| `POST /api/jobs/:id/start` | Dispatches private GitHub Actions `sign.yml` (`job_id` only) |
+| `GET /api/jobs/:id` | Live signing progress & `itms-services://` install links |
+| `GET /api/manifest/:id/:token.plist` | Dynamic HTTP 200 Apple OTA `manifest.plist` |
+| `GET /api/download/:id/:token/app.ipa` | HTTP Range (`206`) stream for iOS `itunesstored` |
+| `POST /api/cert/ocsp` | Privacy-preserving live Apple OCSP check (serial only) |
+| `GET /api/udid/profile` | Serves 1-tap iOS Profile Service `.mobileconfig` |
+| `GET /api/repo/fetch?url=...` | SSRF-protected, 15-min cached AltStore/ESign/Scarlet repo proxy |
+
+</details>
+
+<details>
+<summary><b>❓ FAQ (Frequently Asked Questions)</b></summary>
+
+- **Is this really \$0 with no credit card?**
+  Yes! Cloudflare Workers + D1 + Cron, Vercel Hobby, and GitHub Private Actions (2,000 min/month) all run at **\$0 with zero credit card verification**.
+- **Can you see my `.p12` certificate or password?**
+  No. They are encrypted inside your browser with RSA-OAEP-4096 before transmission, burned on first read, and wiped from RAM immediately after signing.
+- **Do I need a Mac or Xcode?**
+  No — everything builds and signs on Linux (`zsign`) via GitHub Actions.
+
+</details>
+
 ---
 
-## ☁️ 5-Minute Zero-Cost Self-Hosting (No Credit Card!)
-
-You only need **2 free accounts** (neither requires a credit card): **GitHub** and **Cloudflare**.
+## ☁️ 5-Minute Zero-Cost Self-Hosting
 
 > [!IMPORTANT]
-> **Always deploy your live signing backend from a PRIVATE GitHub repository** (e.g., `aerosign-private`) so your GitHub Actions runner logs and temporary 45-minute signed IPA releases stay completely private.
+> Always deploy your live signing runner from a **PRIVATE** GitHub repository (e.g., `aerosign-private`) so runner logs and temporary 45-minute signed IPA releases stay private.
 
-### 1. Generate Cryptographic Keys
 ```bash
+# 1. Clone, install & generate RSA-OAEP-4096 + HMAC keys
 git clone https://github.com/MeTheHan/aerosign.git
 cd aerosign
 npm install
 npm run keygen
-```
-This creates:
-* `signing_public.pem` → Paste the single-line PEM into `apps/worker/wrangler.toml` (`SIGNING_PUBLIC_KEY`).
-* `signing_private.pem` → Add to your private repo's **GitHub Actions Secret** `SIGNING_PRIVATE_KEY` *(then delete the local file)*.
-* `CALLBACK_WEBHOOK_SECRET` → Add identically to both GitHub Actions Secrets and Cloudflare Worker Secrets.
 
-### 2. Push to Your Private Signing Repo & Set Secrets
-```bash
+# 2. Push to your own PRIVATE signing repo
 gh repo create YOUR_USER/aerosign-private --private --source=. --push
-```
-In **GitHub → Settings → Secrets and variables → Actions**, add:
-* `SIGNING_PRIVATE_KEY`
-* `CALLBACK_WEBHOOK_SECRET`
-* `CLOUDFLARE_API_TOKEN` & `CLOUDFLARE_ACCOUNT_ID` *(for automatic CI/CD deploys on `git push`)*
 
-### 3. Provision Free Cloudflare D1, Worker & Pages
-```bash
+# 3. Create free Cloudflare D1 database & deploy Worker
 npx wrangler login
 npx wrangler d1 create aerosign-db
-```
-1. Paste `database_id`, `GITHUB_OWNER`, `GITHUB_REPO`, and `SIGNING_PUBLIC_KEY` into `apps/worker/wrangler.toml`.
-2. Upload Worker secrets and deploy:
-```bash
+# -> Paste database_id, GITHUB_OWNER, GITHUB_REPO & SIGNING_PUBLIC_KEY into apps/worker/wrangler.toml
 cd apps/worker
 npx wrangler secret put GITHUB_TOKEN
 npx wrangler secret put CALLBACK_WEBHOOK_SECRET
 npm run db:migrate:remote
 cd ../..
-npm run build
-npm --workspace=apps/worker run deploy
+npm run build && npm --workspace=apps/worker run deploy
 ```
-3. *(Optional clean `*.pages.dev` URL)* Create a Cloudflare Pages project and deploy `apps/web/dist` (already pre-wired via Cloudflare Service Binding in `apps/web/functions/api/[[path]].ts`):
-```bash
-npx wrangler pages project create my-aerosign --production-branch=main
-cd apps/web && npx wrangler pages deploy dist --project-name=my-aerosign
-```
+
+*(Optional: connect `apps/web` to Vercel Hobby with `apps/web/vercel.json` pointing `/api/:path*` to your Worker URL for a clean `*.vercel.app` frontend!)*
 
 ---
 
@@ -162,15 +227,28 @@ npm run dev:web
 ## 🇹🇷 Türkçe Özet
 
 **AeroSign**, kredi kartı doğrulaması gerektirmeden **\$0 maliyetle** çalışan, **SwiftUI Aura Glassmorphism** tasarımlı, çift dilli (**EN / TR**) ve **Zero-Knowledge (Sıfır-Bilgi)** güvenlikli bir iOS Web IPA İmzalayıcı PWA uygulamasıdır:
-* **Canlı Demo:** https://getaerosign.vercel.app
-* **Sadece 2 Ücretsiz Hesap:** Cloudflare (Workers + Pages + D1 + Cron) ve Private GitHub Repo (GitHub Actions + `zsign`).
+* **Canlı Uygulama:** https://getaerosign.vercel.app
 * **PC → iPhone Kablosuz QR Kurulumu:** PC'de sürükle-bırak ile imzala, ekrandaki QR kodu iPhone kameranla okutup kablo/AirDrop olmadan doğrudan kur!
-* **Gelişmiş Özellikler:** 1.5 GB IPA'ları `< 5 MB` RAM'le anında analiz, CgBI ikon çözücü, canlı Apple OCSP iptal kontrolü, tek tıkla UDID bulucu, AltStore/ESign/Scarlet repo desteği ve `.dylib`/`.deb` enjeksiyonu.
+* **Gelişmiş Özellikler:** 1.5 GB IPA'ları `< 5 MB` RAM'le anında analiz, CgBI ikon çözücü, canlı Apple OCSP iptal kontrolü, tek tıkla UDID bulucu, AltStore/ESign/Scarlet repo desteği, `.dylib`/`.deb` enjeksiyonu ve 15 dakikalık otomatik temizlik.
 
 ---
 
-## ⚖️ Disclaimer & License
+## 📈 Star History
 
-AeroSign is a **BYOC (Bring Your Own Certificate)** developer tool built for legitimate iOS testing, personal sideloading with your own Apple Developer certificate, and enterprise distribution. It does not host, sell, or distribute certificates or copyrighted IPA files.
+<div align="center">
+  <a href="https://star-history.com/#MeTheHan/aerosign&Date">
+    <img src="https://api.star-history.com/svg?repos=MeTheHan/aerosign&type=Date&theme=dark" alt="Star History Chart" width="100%" />
+  </a>
+</div>
 
-Released under the **[MIT License](./LICENSE)**. If you find AeroSign useful, consider giving it a ⭐!
+---
+
+<div align="center">
+
+### ⭐ Enjoying AeroSign?
+
+If AeroSign saved you from revoked signers or paid web services, **drop a ⭐ on this repo** — it helps others discover it!
+
+<sub>AeroSign is a BYOC (Bring Your Own Certificate) developer utility for legitimate iOS testing and personal sideloading. Released under the <a href="./LICENSE">MIT License</a>.</sub>
+
+</div>
